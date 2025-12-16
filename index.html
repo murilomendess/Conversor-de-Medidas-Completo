@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversor de Medidas Completo - Fácil e Rápido</title>
+<meta name="description" content="Conversor de medidas completo: comprimento, peso, volume e temperatura. Fácil, rápido e 100% online. Ideal para estudantes, profissionais e curiosos.">
+<meta name="keywords" content="conversor de medidas, converter metro para km, converter kg para libra, conversor de temperatura, online">
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 0; }
+  header { background-color: #007BFF; color: white; text-align: center; padding: 30px 10px; border-bottom: 5px solid #0056b3; }
+  header h1 { margin: 0; font-size: 28px; }
+  header p { margin: 10px 0 0; font-size: 16px; color: #e0e0ff; }
+  main { display: flex; flex-direction: column; align-items: center; padding: 20px; gap: 20px; }
+  .container { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); width: 350px; transition: transform 0.3s; }
+  .container:hover { transform: translateY(-5px); }
+  input, select, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; font-size: 16px; }
+  button { background-color: #007BFF; color: white; border: none; cursor: pointer; font-weight: bold; }
+  button:hover { background-color: #0056b3; }
+  .resultado { margin-top: 15px; font-weight: bold; text-align: center; font-size: 18px; color: #333; }
+  .ad-space { background: #e0e0e0; color: #555; text-align: center; padding: 20px; border-radius: 8px; font-size: 16px; font-style: italic; width: 350px; }
+  .dica { text-align:center; font-size:14px; color:#555; padding:15px; background:#f4f4f4; border-radius:8px; width: 350px; }
+  footer { text-align: center; padding: 20px; font-size: 14px; color: #777; background: #f9f9f9; }
+  label { font-weight: bold; display: block; margin-top: 10px; }
+  .privacy { max-width: 800px; margin: 40px auto; line-height: 1.6; }
+  .privacy h2 { text-align: center; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Conversor de Medidas Completo</h1>
+  <p>Converta facilmente Comprimento, Peso, Volume e Temperatura. Rápido, confiável e online!</p>
+</header>
+<main>
+  <div class="ad-space">XXXXXXXXXXXX</div>
+  <div class="container">
+    <select id="categoria">
+      <option value="comprimento">Comprimento</option>
+      <option value="peso">Peso</option>
+      <option value="volume">Volume</option>
+      <option value="temperatura">Temperatura</option>
+    </select>
+    <input type="number" id="valor" placeholder="Digite o valor" />
+    <label for="de">De:</label>
+    <select id="de"></select>
+    <label for="para">Para:</label>
+    <select id="para"></select>
+    <button id="converter">Converter</button>
+    <div class="resultado" id="resultado"></div>
+  </div>
+  <div class="dica">Selecione a categoria certa para obter a conversão correta!</div>
+  <div class="ad-space">XXXXXXXXXXXX</div>
+
+  <div class="privacy">
+    <h2>Política de Privacidade</h2>
+    <p>Nosso site respeita a privacidade dos usuários e está em conformidade com as políticas do Google Ads. Não coletamos informações pessoais identificáveis sem consentimento.</p>
+    <p>Podemos utilizar cookies e tecnologias semelhantes para exibir anúncios personalizados e melhorar a experiência do usuário. Você pode optar por desativar cookies através das configurações do navegador.</p>
+    <p>Todos os dados coletados são utilizados exclusivamente para fins de análise, otimização de anúncios e melhorias do site, sem compartilhamento com terceiros fora do Google Ads.</p>
+    <p>Ao utilizar nosso site, você concorda com a nossa política de privacidade e com a utilização de cookies conforme descrito acima.</p>
+  </div>
+</main>
+<footer>
+  &copy; 2025 Conversor de Medidas Online. Todos os direitos reservados.
+</footer>
+<script>
+  const unidades = {
+    comprimento: { metro: 1, quilometro: 1000, milha: 1609.344, polegada: 0.0254 },
+    peso: { grama: 1, quilograma: 1000, libra: 453.592, onca: 28.3495 },
+    volume: { litro: 1, mililitro: 0.001, galrao: 3.78541, xicara: 0.24 },
+    temperatura: { celsius: 'celsius', fahrenheit: 'fahrenheit', kelvin: 'kelvin' }
+  };
+
+  const deSelect = document.getElementById('de');
+  const paraSelect = document.getElementById('para');
+  const categoriaSelect = document.getElementById('categoria');
+
+  const atualizarUnidades = () => {
+    const categoria = categoriaSelect.value;
+    deSelect.innerHTML = '';
+    paraSelect.innerHTML = '';
+    for (const key in unidades[categoria]) {
+      deSelect.innerHTML += `<option value='${key}'>${key}</option>`;
+      paraSelect.innerHTML += `<option value='${key}'>${key}</option>`;
+    }
+  };
+
+  categoriaSelect.addEventListener('change', atualizarUnidades);
+  atualizarUnidades();
+
+  const converterTemperatura = (valor, de, para) => {
+    let celsius;
+    if (de === 'celsius') celsius = valor;
+    if (de === 'fahrenheit') celsius = (valor - 32) * 5/9;
+    if (de === 'kelvin') celsius = valor - 273.15;
+
+    if (para === 'celsius') return celsius;
+    if (para === 'fahrenheit') return (celsius * 9/5) + 32;
+    if (para === 'kelvin') return celsius + 273.15;
+  };
+
+  const converter = () => {
+    const categoria = categoriaSelect.value;
+    const valor = parseFloat(document.getElementById('valor').value);
+    const de = deSelect.value;
+    const para = paraSelect.value;
+
+    if (isNaN(valor)) {
+      document.getElementById('resultado').textContent = 'Digite um valor válido';
+      return;
+    }
+
+    let resultado;
+
+    if (categoria === 'temperatura') {
+      resultado = converterTemperatura(valor, de, para);
+    } else {
+      resultado = (valor * unidades[categoria][de]) / unidades[categoria][para];
+    }
+
+    resultado = Number.isInteger(resultado) ? resultado : resultado.toFixed(4);
+    document.getElementById('resultado').textContent = `${valor} ${de} = ${resultado} ${para}`;
+  };
+
+  document.getElementById('converter').addEventListener('click', converter);
+</script>
+</body>
+</html>
